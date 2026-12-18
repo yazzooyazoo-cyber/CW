@@ -41,6 +41,7 @@ public class SuitStandRenderer implements BlockEntityRenderer<SuitStandBlockEnti
     public SuitStandRenderer(BlockEntityRendererProvider.Context context) {
         mannequin = new HumanoidModel<>(context.bakeLayer(MANNEQUIN));
         mannequin.hat.visible = false;
+        mannequin.young = false; // Models are babies until told otherwise.
         mannequin.rightArm.zRot = (float) Math.toRadians(ARM_ANGLE);
         mannequin.leftArm.zRot = (float) Math.toRadians(-ARM_ANGLE);
     }
