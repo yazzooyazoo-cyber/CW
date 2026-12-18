@@ -4,6 +4,7 @@ import com.yazzooyazoo.cwflash.CWFlash;
 import com.yazzooyazoo.cwflash.power.PlayerPower;
 import com.yazzooyazoo.cwflash.power.PowerInput;
 import com.yazzooyazoo.cwflash.power.speedster.SpeedsterStyle;
+import com.yazzooyazoo.cwflash.suit.SuitAction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
@@ -15,7 +16,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 /** Messages between the server and players' games. */
 public final class ModNetwork {
     /** Raise this when packets change, so mismatched versions refuse to connect instead of breaking. */
-    private static final String PROTOCOL_VERSION = "2";
+    private static final String PROTOCOL_VERSION = "3";
 
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             CWFlash.id("main"), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
@@ -41,6 +42,16 @@ public final class ModNetwork {
                 .encoder(LightningPacket::encode)
                 .decoder(LightningPacket::decode)
                 .consumerMainThread(LightningPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(SuitActionPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SuitActionPacket::encode)
+                .decoder(SuitActionPacket::decode)
+                .consumerMainThread(SuitActionPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(SuitChangePacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(SuitChangePacket::encode)
+                .decoder(SuitChangePacket::decode)
+                .consumerMainThread(SuitChangePacket::handle)
                 .add();
     }
 
@@ -74,6 +85,17 @@ public final class ModNetwork {
     public static void showLightning(ServerPlayer thrower, Vec3 from, Vec3 to) {
         CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> thrower),
                 new LightningPacket(thrower.getId(), from, to));
+    }
+
+    /** Tells the server that a suit key was pressed. Client only. */
+    public static void sendSuitAction(SuitAction action) {
+        CHANNEL.sendToServer(new SuitActionPacket(action));
+    }
+
+    /** Shows a suit growing out of a ring, or shrinking into one, to everyone who can see the player. */
+    public static void showSuitChange(ServerPlayer player, boolean puttingOn) {
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player),
+                new SuitChangePacket(player.getId(), puttingOn));
     }
 
     private ModNetwork() {}

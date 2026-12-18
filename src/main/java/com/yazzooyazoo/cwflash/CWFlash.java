@@ -19,6 +19,7 @@ public class CWFlash {
     public CWFlash(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
 
+        ModContent.register(modBus);
         ModPowers.register(modBus);
         ModNetwork.register();
 

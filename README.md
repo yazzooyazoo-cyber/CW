@@ -23,6 +23,8 @@ Make a world with cheats on, then:
 | Press `H` | Blur (level 2) |
 | Press `N` | Throw lightning (level 5) |
 | Press `K` | Customise your lightning and phasing |
+| Press `J` | Suit up from a ring, or shrink your suit into one |
+| Press `U` | Hood up or down |
 | `/cwflash speedster level @s 20` | Unlocks everything |
 | `/cwflash speedster refill @s` | Refills energy |
 | `/cwflash power info @s` | Shows your power |
@@ -46,6 +48,19 @@ Running with speed on uses energy and earns XP. Balance settings are in the worl
 If you run out of energy inside a wall you are thrown back out and hurt. You cannot phase through blocks in
 `data/cwflash/tags/blocks/phase_proof.json` (bedrock, barriers, reinforced deepslate and end portal frames).
 
+## Suits, rings and stands
+
+There are three original suits: Slipstream, Cinderline and Nightglass. They are in the CWFlash creative tab, can be
+crafted, and protect like iron armour. Anyone can wear them, not just speedsters.
+
+- **Suit ring:** put on a suit and press `J` with an empty ring anywhere in your inventory. Press `J` again to suit up.
+  The gem shows which suit is inside. Other armour you were wearing is kept in the ring and put back on afterwards.
+- **Suit stands:** the Lab Suit Stand is bright, and the Hidden Vault Suit Stand is dark. Right click to swap suits with one,
+  or right click holding a ring to move a suit between the ring and the stand.
+
+To use your own artwork, replace the pictures in `assets/cwflash/textures/models/suit`. They use the player skin layout,
+at any size that is a multiple of 64x64. `SuitModel` shows where the belt, emblem, cuffs and lowered hood go.
+
 ## Where things are
 
 | Folder | What it does |
@@ -55,6 +70,7 @@ If you run out of energy inside a wall you are thrown back out and hurt. You can
 | `event` | Attaches, runs and syncs powers, and changes game rules for phasing |
 | `network` | Messages between server and client |
 | `client` | Keys, HUD, lightning drawing and the customise screen |
+| `suit` | Suits, suit rings and suit stands |
 | `command` | The `/cwflash` commands |
 
 ## Add a new power
@@ -77,7 +93,7 @@ Saving, syncing, keys and the give command then work without extra code. Call `m
 - [x] Speedster basics: speed, gears, energy, XP, levels
 - [x] Lightning trail, phasing, blur and lightning throw, with a customise screen
 - [ ] More speedster abilities: wall and water running, time travel
-- [ ] Suits, suit rings and the suit stand
+- [x] Suits, suit rings and suit stands
 - [ ] Metahuman powers, each with its own controls and effects
 - [ ] How players get powers, such as a particle accelerator
 - [ ] Tech: workbench, gadgets and weapons in the style of Cisco and Harry

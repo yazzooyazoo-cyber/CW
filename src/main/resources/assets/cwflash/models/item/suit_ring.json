@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cwflash:item/suit_ring",
+    "layer1": "cwflash:item/suit_ring_gem"
+  }
+}

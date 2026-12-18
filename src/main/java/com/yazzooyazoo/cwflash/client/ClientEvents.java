@@ -27,6 +27,11 @@ public final class ClientEvents {
                 ModNetwork.sendInput(input);
             }
         });
+        ModKeys.SUIT_KEYS.forEach((action, key) -> {
+            while (key.consumeClick()) {
+                ModNetwork.sendSuitAction(action);
+            }
+        });
         while (ModKeys.CUSTOMISE.consumeClick()) {
             PlayerPower.find(minecraft.player, SpeedsterPower.class)
                     .ifPresent(speedster -> minecraft.setScreen(new SpeedsterStyleScreen(speedster.getStyle())));

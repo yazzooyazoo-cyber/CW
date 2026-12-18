@@ -1,6 +1,7 @@
 package com.yazzooyazoo.cwflash.client;
 
 import com.yazzooyazoo.cwflash.network.LightningPacket;
+import com.yazzooyazoo.cwflash.network.SuitChangePacket;
 import com.yazzooyazoo.cwflash.network.SyncPowerPacket;
 import com.yazzooyazoo.cwflash.power.PlayerPower;
 import com.yazzooyazoo.cwflash.power.speedster.SpeedsterPower;
@@ -22,6 +23,13 @@ public final class ClientPacketHandler {
         if (level != null && level.getEntity(packet.throwerId()) instanceof Player player) {
             PlayerPower.find(player, SpeedsterPower.class).ifPresent(speedster ->
                     LightningRenderer.addThrownBolt(packet.from(), packet.to(), speedster.getStyle()));
+        }
+    }
+
+    public static void handleSuitChange(SuitChangePacket packet) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level != null && level.getEntity(packet.playerId()) instanceof Player player) {
+            SuitAnimations.start(player, packet.puttingOn());
         }
     }
 
