@@ -126,7 +126,7 @@ public class VisualTest {
         srv(30, () -> { look(267.5, 4, 0.5, 0, 0); z1 = zom(267.5, 4, 5.5); }); srv(20, () -> { p().setSneaking(true); look(267.5, 4, 0.5, 0, 8); p().setSneaking(true); use(AbilityBreach.class); p().setSneaking(false); });
         check(6, "hole opened under the zombie and swallowed it", () -> { System.out.println("CWTEST zombie " + at(z1)); return Breaches.of(p()).size() == 2 && z1.posZ < 0; }); srv(1, () -> z1.setDead());
         srv(1, () -> look(265.5, 5, 2.5, -35, 35)); shot(20, "breach_floor"); srv(1, () -> { p().timeUntilPortal = 100; look(267.5, 4, 4.0, 0, 55); }); shot(15, "breach_floor_down"); run(1, () -> mc().gameSettings.thirdPersonView = 1); shot(6, "breach_third_person"); run(1, () -> mc().gameSettings.thirdPersonView = 0);
-        srv(1, () -> { hp = p().getHealth(); look(267.5, 24, 5.5, 0, 0); }); check(50, "fell into the hole and came out unhurt", () -> { System.out.println("CWTEST player " + at(p()) + " hp " + p().getHealth()); return p().posZ < 1 && p().getHealth() >= hp; });
+        srv(1, () -> { p().timeUntilPortal = 0; hp = p().getHealth(); look(267.5, 24, 5.5, 0, 0); }); check(50, "fell into the hole and came out unhurt", () -> { System.out.println("CWTEST player " + at(p()) + " hp " + p().getHealth()); return p().posZ < 1 && p().getHealth() >= hp; });
         // close
         srv(10, () -> { Breach b = Breaches.of(p()).get(0); System.out.println("CWTEST aim " + b.pos + " " + b.facing); p().timeUntilPortal = 60; look(b.pos.x, 4, b.pos.z + 5, 180, 0); }); check(20, "looking at one closes both", () -> use(AbilityBreach.class) && Breaches.of(p()).isEmpty()); check(5, "they are gone", () -> breachEntities() == 0);
         // between dimensions
