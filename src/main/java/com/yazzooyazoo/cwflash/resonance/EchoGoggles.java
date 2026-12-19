@@ -2,7 +2,7 @@ package com.yazzooyazoo.cwflash.resonance;
 
 import com.yazzooyazoo.cwflash.CWFlash;
 import com.yazzooyazoo.cwflash.ModBlocks;
-import com.yazzooyazoo.cwflash.client.resonance.EchoLensModel;
+import com.yazzooyazoo.cwflash.client.resonance.EchoGogglesModel;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
@@ -22,35 +22,36 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * A crystal lens on a headband, held in tune by two small forks. For someone with Resonance it makes visions move,
- * shows where others have walked and lets breaches be seen through walls. For anyone else it is just a nice hat.
+ * Goggles with tuned crystal in both lenses. For someone with Resonance they make visions move, show where others have
+ * walked and let breaches be seen through walls. For anyone else they just look good.
  */
-public class EchoLens extends ItemArmor {
+public class EchoGoggles extends ItemArmor {
     private static final int LINES = 3;
-    private static final ArmorMaterial MATERIAL = EnumHelper.addArmorMaterial("CWFLASH_ECHO_LENS", CWFlash.MOD_ID + ":echo_lens",
+    private static final ArmorMaterial MATERIAL = EnumHelper.addArmorMaterial("CWFLASH_ECHO_GOGGLES", CWFlash.MOD_ID + ":echo_lens",
             20, new int[] {0, 0, 0, 1}, 15, SoundEvents.ITEM_ARMOR_EQUIP_GOLD, 0);
 
-    public EchoLens() {
+    public EchoGoggles() {
         super(MATERIAL, 0, EntityEquipmentSlot.HEAD);
+        // The id is from when they were a single lens. It stays the same so that nobody loses theirs
         setRegistryName(CWFlash.id("echo_lens"));
         setUnlocalizedName(CWFlash.MOD_ID + ".echo_lens");
         setCreativeTab(ModBlocks.TAB);
     }
 
-    /** Whether someone who can use it is wearing one. */
+    /** Whether someone who can use them is wearing them. */
     public static boolean isWornBy(EntityLivingBase entity) {
-        return entity.getItemStackFromSlot(EntityEquipmentSlot.HEAD).getItem() instanceof EchoLens && Resonance.has(entity);
+        return entity.getItemStackFromSlot(EntityEquipmentSlot.HEAD).getItem() instanceof EchoGoggles && Resonance.has(entity);
     }
 
     @Override
     public String getArmorTexture(ItemStack stack, Entity entity, EntityEquipmentSlot slot, String type) {
-        return CWFlash.MOD_ID + ":textures/entity/echo_lens.png";
+        return CWFlash.MOD_ID + ":textures/entity/echo_goggles.png";
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public ModelBiped getArmorModel(EntityLivingBase wearer, ItemStack stack, EntityEquipmentSlot slot, ModelBiped normal) {
-        return EchoLensModel.INSTANCE;
+        return EchoGogglesModel.INSTANCE;
     }
 
     @Override

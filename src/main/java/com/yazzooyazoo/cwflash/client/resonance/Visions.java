@@ -3,7 +3,7 @@ package com.yazzooyazoo.cwflash.client.resonance;
 import com.yazzooyazoo.cwflash.CWFlash;
 import com.yazzooyazoo.cwflash.network.EffectMessage;
 import com.yazzooyazoo.cwflash.network.PulseMessage;
-import com.yazzooyazoo.cwflash.resonance.EchoLens;
+import com.yazzooyazoo.cwflash.resonance.EchoGoggles;
 import com.yazzooyazoo.cwflash.resonance.Moment;
 import com.yazzooyazoo.cwflash.resonance.Scene;
 import net.minecraft.client.Minecraft;
@@ -79,7 +79,7 @@ public final class Visions {
                 break;
             case DANGER:
                 ScreenEffects.flashDanger(pos);
-                if (EchoLens.isWornBy(Minecraft.getMinecraft().player)) {
+                if (EchoGoggles.isWornBy(Minecraft.getMinecraft().player)) {
                     PulseMessage attacker = new PulseMessage();
                     attacker.living.add(entityId);
                     showPulse(attacker);

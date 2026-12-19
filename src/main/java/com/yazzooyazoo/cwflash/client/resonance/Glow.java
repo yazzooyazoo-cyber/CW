@@ -60,7 +60,7 @@ final class Glow {
         Tessellator.getInstance().draw();
     }
 
-    private static void vertex(BufferBuilder buffer, float x, float y, int color, float alpha) {
+    static void vertex(BufferBuilder buffer, float x, float y, int color, float alpha) {
         buffer.pos(x, y, 0).color(red(color), green(color), blue(color), alpha).endVertex();
     }
 

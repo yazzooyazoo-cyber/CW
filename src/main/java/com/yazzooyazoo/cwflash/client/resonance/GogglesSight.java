@@ -1,7 +1,7 @@
 package com.yazzooyazoo.cwflash.client.resonance;
 
 import com.yazzooyazoo.cwflash.CWFlash;
-import com.yazzooyazoo.cwflash.resonance.EchoLens;
+import com.yazzooyazoo.cwflash.resonance.EchoGoggles;
 import com.yazzooyazoo.cwflash.resonance.breach.EntityBreach;
 import lucraft.mods.lucraftcore.superpowers.SuperpowerHandler;
 import net.minecraft.client.Minecraft;
@@ -27,9 +27,9 @@ import java.util.Deque;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/** What only the Echo Lens shows: a trail of echoes behind everything that walks by, and breaches through walls. */
+/** What only the Echo Goggles show: a trail of echoes behind everything that walks by, and breaches through walls. */
 @Mod.EventBusSubscriber(modid = CWFlash.MOD_ID, value = Side.CLIENT)
-public final class LensSight {
+public final class GogglesSight {
     private static final double RANGE = 40;
     private static final double STEP = 0.7;
     private static final int STEP_TICKS = 30 * 20;
@@ -59,7 +59,7 @@ public final class LensSight {
         if (event.phase != TickEvent.Phase.END || mc.isGamePaused()) {
             return;
         }
-        if (player == null || !EchoLens.isWornBy(player)) {
+        if (player == null || !EchoGoggles.isWornBy(player)) {
             STEPS.clear();
             LAST_STEP.clear();
             return;
@@ -87,7 +87,7 @@ public final class LensSight {
     @SubscribeEvent
     public static void draw(RenderWorldLastEvent event) {
         Minecraft mc = Minecraft.getMinecraft();
-        if (mc.player == null || !EchoLens.isWornBy(mc.player)) {
+        if (mc.player == null || !EchoGoggles.isWornBy(mc.player)) {
             return;
         }
         if (!STEPS.isEmpty()) {
@@ -99,7 +99,7 @@ public final class LensSight {
                 Visions.moveTo(entity.getPositionVector());
                 GlStateManager.disableDepth();
                 Glow.begin();
-                Glow.boxOutline(new AxisAlignedBB(-0.8, -0.8, -0.8, 0.8, 0.8, 0.8), Visions.VIOLET, 0.7F, 2);
+                Glow.boxOutline(new AxisAlignedBB(-0.8, -0.8, -0.8, 0.8, 0.8, 0.8), BreachRim.LIGHT_BLUE, 0.7F, 2);
                 Glow.end();
                 GlStateManager.enableDepth();
                 GlStateManager.popMatrix();
@@ -134,5 +134,5 @@ public final class LensSight {
         buffer.pos(x, y, z).color(Glow.red(color), Glow.green(color), Glow.blue(color), alpha).endVertex();
     }
 
-    private LensSight() {}
+    private GogglesSight() {}
 }

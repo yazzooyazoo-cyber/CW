@@ -201,7 +201,7 @@ public final class Breaches {
         return new Breach(player.getUniqueID(), world.provider.getDimension(), pos, facing, first);
     }
 
-    /** The two ends of a pair have different colours. */
+    /** The two ends of a pair hum differently. */
     private static boolean isNextFirst(EntityPlayerMP player) {
         List<Breach> pair = of(player);
         return pair.isEmpty() || !pair.get(pair.size() - 1).first;

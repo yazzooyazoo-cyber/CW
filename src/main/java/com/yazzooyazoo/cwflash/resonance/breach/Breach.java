@@ -19,7 +19,7 @@ public final class Breach {
     public final Vec3d pos;
     /** The side things come out of. */
     public final EnumFacing facing;
-    /** Whether this was the first of the pair, which only changes its colour. */
+    /** Whether this was the first of the pair, which only changes its hum. */
     final boolean first;
     long closesAt;
     /** The opening at the other end, or null until there is one. */

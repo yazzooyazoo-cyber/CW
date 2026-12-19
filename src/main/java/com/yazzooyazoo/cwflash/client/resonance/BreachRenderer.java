@@ -11,13 +11,14 @@ import net.minecraft.util.ResourceLocation;
 import javax.annotation.Nullable;
 
 /**
- * Draws a breach as ripples sinking into its middle, like the skin of a drum that was just hit. The middle is dark
- * until the breach leads somewhere, and then the other side can be seen.
+ * Draws a breach as a hole with a thick rim of blue energy. The middle is dark until the breach leads somewhere, and
+ * then the other side can be seen.
  */
 public class BreachRenderer extends Render<EntityBreach> {
-    private static final int RIPPLES = 5;
     private static final float OPENING_TICKS = 8;
-    private static final int DARK = 0x12061F;
+    private static final int DARK = 0x030A24;
+    /** Keeps the layers from flickering through each other. */
+    private static final float LAYER_GAP = 0.004F;
 
     public BreachRenderer(RenderManager manager) {
         super(manager);
@@ -32,30 +33,22 @@ public class BreachRenderer extends Render<EntityBreach> {
         boolean flat = facing.getAxis() == EnumFacing.Axis.Y;
         float width = (float) Breach.HALF_WIDTH * open;
         float height = (flat ? (float) Breach.HALF_WIDTH : (float) Breach.HALF_HEIGHT) * open;
-        int rim = breach.isFirst() ? Visions.VIOLET : Visions.GOLD;
-        int ripple = breach.isFirst() ? Visions.GOLD : Visions.VIOLET;
-        float strength = breach.isLinked() ? 1 : 0.45F;
-
         GlStateManager.pushMatrix();
         GlStateManager.translate(x, y, z);
         BreachView.turnTo(facing);
         BreachView view = BreachView.of(breach);
         if (view != null) {
             view.draw(width, height, age, partialTicks, Math.sqrt(x * x + y * y + z * z));
-            strength = 0.4F;
         }
         Glow.begin();
-        GlStateManager.translate(0, 0, 0.004F);
-        Glow.ring(width, height, 0, 0.95F, view == null ? DARK : rim, view == null ? 0.95F * strength : 0, rim, 0.45F, 0.04F, age);
-        for (int i = 0; i < RIPPLES; i++) {
-            float size = 1 - (age / 40 + (float) i / RIPPLES) % 1;
-            float alpha = 0.8F * strength * Math.min(size, (1 - size) * 4);
-            GlStateManager.translate(0, 0, 0.004F);
-            Glow.ring(width, height, size * 0.88F, size * 0.94F, ripple, 0, ripple, alpha, 0.04F, age + i * 3);
-            Glow.ring(width, height, size * 0.94F, size * 0.97F, ripple, alpha, ripple, 0, 0.04F, age + i * 3);
+        GlStateManager.translate(0, 0, LAYER_GAP);
+        if (view == null) {
+            Glow.ring(width, height, 0, 1, DARK, 0.95F, BreachRim.BLUE, 0.8F, 0.04F, age);
         }
-        Glow.ring(width, height, 0.9F, 1, rim, 0.2F, 0xFFFFFF, 0.95F, 0.04F, age);
-        Glow.ring(width, height, 1, 1.22F, rim, 0.8F, rim, 0, 0.04F, age);
+        GlStateManager.translate(0, 0, LAYER_GAP);
+        BreachRim.drawSwirls(width, height, age, view == null ? 0.7F : 0.25F);
+        GlStateManager.translate(0, 0, LAYER_GAP);
+        BreachRim.draw(width, height, age);
         Glow.end();
         GlStateManager.popMatrix();
     }

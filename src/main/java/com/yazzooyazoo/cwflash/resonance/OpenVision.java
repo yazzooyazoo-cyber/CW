@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * A vision a player is having right now. With the Echo Lens it keeps following whoever it is about, and while it
+ * A vision a player is having right now. With the Echo Goggles it keeps following whoever it is about, and while it
  * lasts a breach can be opened straight into it.
  */
 @Mod.EventBusSubscriber(modid = CWFlash.MOD_ID)
@@ -106,7 +106,7 @@ public final class OpenVision {
         }
         if (--vision.ticksLeft <= 0) {
             end(event.player);
-        } else if (vision.target != null && vision.ticksLeft % TICKS_BETWEEN_UPDATES == 0 && EchoLens.isWornBy(event.player)
+        } else if (vision.target != null && vision.ticksLeft % TICKS_BETWEEN_UPDATES == 0 && EchoGoggles.isWornBy(event.player)
                 && vision.target.isEntityAlive() && !isHidden(vision.target)) {
             vision.world = vision.target.world;
             vision.place = vision.target.getPositionVector();

@@ -32,7 +32,7 @@ class PulseVision extends Visions.Vision {
             drawEntity(id, Visions.VIOLET, true, age, partialTicks);
         }
         for (Vec3d breach : felt.breaches) {
-            drawBox(breach, new AxisAlignedBB(-0.8, -0.8, -0.8, 0.8, 0.8, 0.8), Visions.VIOLET, age);
+            drawBox(breach, new AxisAlignedBB(-0.8, -0.8, -0.8, 0.8, 0.8, 0.8), BreachRim.LIGHT_BLUE, age);
         }
         GlStateManager.enableDepth();
     }

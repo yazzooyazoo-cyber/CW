@@ -1,6 +1,6 @@
 package com.yazzooyazoo.cwflash;
 
-import com.yazzooyazoo.cwflash.resonance.EchoLens;
+import com.yazzooyazoo.cwflash.resonance.EchoGoggles;
 import com.yazzooyazoo.cwflash.resonance.TuningCrystal;
 import com.yazzooyazoo.cwflash.stand.BlockSuitStand;
 import com.yazzooyazoo.cwflash.stand.TileSuitStand;
@@ -29,8 +29,8 @@ public final class ModBlocks {
     public static final Block VAULT_SUIT_STAND = new BlockSuitStand("vault_suit_stand", MapColor.BLACK);
     public static final Block[] ALL = {LAB_SUIT_STAND, VAULT_SUIT_STAND};
     public static final Item TUNING_CRYSTAL = new TuningCrystal();
-    public static final Item ECHO_LENS = new EchoLens();
-    public static final Item[] ITEMS = {TUNING_CRYSTAL, ECHO_LENS};
+    public static final Item ECHO_GOGGLES = new EchoGoggles();
+    public static final Item[] ITEMS = {TUNING_CRYSTAL, ECHO_GOGGLES};
 
     @SubscribeEvent
     public static void registerBlocks(RegistryEvent.Register<Block> event) {

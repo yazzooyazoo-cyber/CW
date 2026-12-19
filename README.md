@@ -50,9 +50,9 @@ click it. Using the abilities earns the XP that unlocks the rest. They use Lucra
 
 You also feel danger: when something you can't see decides to attack you, the screen flashes on that side.
 
-### Echo Lens
+### Echo Goggles
 
-Eyewear for people with Resonance: 2 quartz, 4 gold ingots, 2 leather and an ender pearl. While you wear it, visions follow
+Goggles for people with Resonance: 2 quartz, 4 gold ingots, 2 leather and an ender pearl. While you wear them, visions follow
 whoever they are about, everything that walks by leaves a glowing trail, and breaches can be seen through walls.
 
 Settings are in `config/cwflash.cfg`. Screen shaking and seeing through breaches can be turned off there. Keys can be changed in Options, Controls.

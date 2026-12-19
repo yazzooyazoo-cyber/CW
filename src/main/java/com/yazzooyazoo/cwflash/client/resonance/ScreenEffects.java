@@ -3,7 +3,7 @@ package com.yazzooyazoo.cwflash.client.resonance;
 import com.yazzooyazoo.cwflash.CWConfig;
 import com.yazzooyazoo.cwflash.CWFlash;
 import com.yazzooyazoo.cwflash.ModSounds;
-import com.yazzooyazoo.cwflash.resonance.EchoLens;
+import com.yazzooyazoo.cwflash.resonance.EchoGoggles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.Gui;
@@ -24,7 +24,7 @@ import net.minecraftforge.fml.relauncher.Side;
 public final class ScreenEffects {
     private static final ResourceLocation VISION_EDGES = CWFlash.id("textures/gui/vision_edges.png");
     private static final ResourceLocation DANGER = CWFlash.id("textures/gui/danger.png");
-    private static final ResourceLocation LENS = CWFlash.id("textures/gui/echo_lens.png");
+    private static final ResourceLocation GOGGLES = CWFlash.id("textures/gui/echo_goggles.png");
     private static final int DANGER_TICKS = 30;
     private static final int ZOOM_TICKS = 12;
     private static final int VISION_FADE_TICKS = 15;
@@ -103,8 +103,8 @@ public final class ScreenEffects {
         GlStateManager.disableAlpha();
         GlStateManager.tryBlendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
                 GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
-        if (EchoLens.isWornBy(player)) {
-            cover(event.getResolution(), LENS, 0.6F, 0);
+        if (EchoGoggles.isWornBy(player)) {
+            cover(event.getResolution(), GOGGLES, 1, 0);
         }
         float age = visionAge + event.getPartialTicks();
         if (CWConfig.screenEffects && visionTicks > 0) {
