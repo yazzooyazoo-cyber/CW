@@ -2,10 +2,10 @@
   "parent": "minecraft:block/block",
   "ambientocclusion": false,
   "textures": {
-    "metal": "cwflash:block/vault_metal",
-    "light": "cwflash:block/vault_light",
-    "back": "cwflash:block/vault_back",
-    "particle": "cwflash:block/vault_metal"
+    "metal": "cwflash:blocks/vault_metal",
+    "light": "cwflash:blocks/vault_light",
+    "back": "cwflash:blocks/vault_back",
+    "particle": "cwflash:blocks/vault_metal"
   },
   "elements": [
     {
@@ -279,11 +279,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -352,11 +348,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -425,11 +417,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -498,11 +486,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -775,11 +759,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -848,11 +828,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -921,11 +897,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -994,11 +966,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1067,11 +1035,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1140,11 +1104,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1213,11 +1173,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1286,11 +1242,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1359,11 +1311,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1432,11 +1380,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1505,11 +1449,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1578,11 +1518,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1651,11 +1587,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1724,11 +1656,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1797,11 +1725,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     },
     {
       "from": [
@@ -1870,11 +1794,7 @@
           "texture": "#light"
         }
       },
-      "shade": false,
-      "forge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      }
+      "shade": false
     }
   ]
 }

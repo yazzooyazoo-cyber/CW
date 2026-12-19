@@ -1,32 +1,25 @@
 package com.yazzooyazoo.cwflash;
 
-import com.mojang.logging.LogUtils;
 import com.yazzooyazoo.cwflash.network.ModNetwork;
-import com.yazzooyazoo.cwflash.power.ModPowers;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import org.slf4j.Logger;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
-/** The starting point of the mod. Forge creates this once while the game loads. */
-@Mod(CWFlash.MOD_ID)
+/**
+ * An addon for Lucraft's SpeedsterHeroes. The suits, rings and speedster powers all come from that mod,
+ * which has to be installed. Nothing from it is copied here.
+ */
+@Mod(modid = CWFlash.MOD_ID, name = "CWFlash", useMetadata = true,
+        dependencies = "required-after:lucraftcore;required-after:speedsterheroes", acceptedMinecraftVersions = "[1.12.2]")
 public class CWFlash {
     public static final String MOD_ID = "cwflash";
-    public static final Logger LOGGER = LogUtils.getLogger();
 
-    public CWFlash(FMLJavaModLoadingContext context) {
-        IEventBus modBus = context.getModEventBus();
-
-        ModContent.register(modBus);
-        ModPowers.register(modBus);
+    @Mod.EventHandler
+    public void preInit(FMLPreInitializationEvent event) {
         ModNetwork.register();
-
-        context.registerConfig(ModConfig.Type.SERVER, CWConfig.SPEC);
     }
 
-    /** Makes an id that belongs to this mod, e.g. {@code id("speedster")} gives {@code cwflash:speedster}. */
+    /** Makes an id that belongs to this mod, e.g. {@code id("blur")} gives {@code cwflash:blur}. */
     public static ResourceLocation id(String path) {
         return new ResourceLocation(MOD_ID, path);
     }

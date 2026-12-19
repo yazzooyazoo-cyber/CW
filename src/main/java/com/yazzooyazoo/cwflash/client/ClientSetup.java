@@ -1,53 +1,53 @@
 package com.yazzooyazoo.cwflash.client;
 
 import com.yazzooyazoo.cwflash.CWFlash;
-import com.yazzooyazoo.cwflash.ModContent;
-import com.yazzooyazoo.cwflash.suit.SuitRingItem;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RegisterColorHandlersEvent;
-import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import com.yazzooyazoo.cwflash.ModBlocks;
+import com.yazzooyazoo.cwflash.network.KeyMessage;
+import com.yazzooyazoo.cwflash.network.ModNetwork;
+import com.yazzooyazoo.cwflash.stand.TileSuitStand;
+import net.minecraft.block.Block;
+import net.minecraft.client.renderer.block.model.ModelResourceLocation;
+import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.item.Item;
+import net.minecraftforge.client.event.ModelRegistryEvent;
+import net.minecraftforge.client.model.ModelLoader;
+import net.minecraftforge.client.settings.KeyConflictContext;
+import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.InputEvent;
+import net.minecraftforge.fml.relauncher.Side;
+import org.lwjgl.input.Keyboard;
 
-/** Registers keys and HUD elements while the game starts up. */
-@Mod.EventBusSubscriber(modid = CWFlash.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+/** Pictures, keys and special drawing for the player's own game. */
+@Mod.EventBusSubscriber(modid = CWFlash.MOD_ID, value = Side.CLIENT)
 public final class ClientSetup {
-    @SubscribeEvent
-    public static void registerKeys(RegisterKeyMappingsEvent event) {
-        ModKeys.KEYS.values().forEach(event::register);
-        event.register(ModKeys.CUSTOMISE);
-        ModKeys.SUIT_KEYS.values().forEach(event::register);
+    private static final KeyBinding HOOD = key("hood", Keyboard.KEY_U);
+    private static final KeyBinding BLUR = key("blur", Keyboard.KEY_H);
+
+    private static KeyBinding key(String name, int defaultKey) {
+        return new KeyBinding("key.cwflash." + name, KeyConflictContext.IN_GAME, defaultKey, "key.categories.cwflash");
     }
 
     @SubscribeEvent
-    public static void registerOverlays(RegisterGuiOverlaysEvent event) {
-        event.registerAboveAll("speedster", new SpeedsterHud());
+    public static void registerModels(ModelRegistryEvent event) {
+        for (Block block : ModBlocks.ALL) {
+            ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(block), 0,
+                    new ModelResourceLocation(block.getRegistryName(), "inventory"));
+        }
+        ClientRegistry.bindTileEntitySpecialRenderer(TileSuitStand.class, new SuitStandRenderer());
+        ClientRegistry.registerKeyBinding(HOOD);
+        ClientRegistry.registerKeyBinding(BLUR);
     }
 
     @SubscribeEvent
-    public static void registerModels(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(SuitModel.WIDE, () -> SuitModel.createSuit(false));
-        event.registerLayerDefinition(SuitModel.SLIM, () -> SuitModel.createSuit(true));
-        event.registerLayerDefinition(SuitModel.BOOTS, SuitModel::createBoots);
-        event.registerLayerDefinition(SuitStandRenderer.MANNEQUIN, SuitStandRenderer::createMannequin);
-    }
-
-    @SubscribeEvent
-    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModContent.SUIT_STAND_ENTITY.get(), SuitStandRenderer::new);
-    }
-
-    /** Runs each time resources load, once the model shapes are ready. */
-    @SubscribeEvent
-    public static void loadSuitModels(EntityRenderersEvent.AddLayers event) {
-        SuitModel.Set.load(event.getEntityModels());
-    }
-
-    @SubscribeEvent
-    public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
-        event.register((stack, layer) -> layer == 1 ? SuitRingItem.getGemColor(stack) : 0xFFFFFF, ModContent.SUIT_RING.get());
+    public static void sendKeyPresses(InputEvent.KeyInputEvent event) {
+        while (HOOD.isPressed()) {
+            ModNetwork.sendKey(KeyMessage.Key.HOOD);
+        }
+        while (BLUR.isPressed()) {
+            ModNetwork.sendKey(KeyMessage.Key.BLUR);
+        }
     }
 
     private ClientSetup() {}

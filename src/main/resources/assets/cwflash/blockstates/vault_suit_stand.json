@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=north,half=lower": {
-      "model": "cwflash:block/vault_suit_stand_lower"
+      "model": "cwflash:vault_suit_stand_lower"
     },
     "facing=north,half=upper": {
-      "model": "cwflash:block/vault_suit_stand_upper"
+      "model": "cwflash:vault_suit_stand_upper"
     },
     "facing=east,half=lower": {
-      "model": "cwflash:block/vault_suit_stand_lower",
+      "model": "cwflash:vault_suit_stand_lower",
       "y": 90
     },
     "facing=east,half=upper": {
-      "model": "cwflash:block/vault_suit_stand_upper",
+      "model": "cwflash:vault_suit_stand_upper",
       "y": 90
     },
     "facing=south,half=lower": {
-      "model": "cwflash:block/vault_suit_stand_lower",
+      "model": "cwflash:vault_suit_stand_lower",
       "y": 180
     },
     "facing=south,half=upper": {
-      "model": "cwflash:block/vault_suit_stand_upper",
+      "model": "cwflash:vault_suit_stand_upper",
       "y": 180
     },
     "facing=west,half=lower": {
-      "model": "cwflash:block/vault_suit_stand_lower",
+      "model": "cwflash:vault_suit_stand_lower",
       "y": 270
     },
     "facing=west,half=upper": {
-      "model": "cwflash:block/vault_suit_stand_upper",
+      "model": "cwflash:vault_suit_stand_upper",
       "y": 270
     }
   }

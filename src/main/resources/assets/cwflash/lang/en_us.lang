@@ -1,0 +1,16 @@
+itemGroup.cwflash=CWFlash
+
+tile.cwflash.lab_suit_stand.name=Lab Suit Stand
+tile.cwflash.vault_suit_stand.name=Hidden Vault Suit Stand
+
+key.categories.cwflash=CWFlash
+key.cwflash.hood=Hood Up / Down
+key.cwflash.blur=Blur
+
+message.cwflash.hood_no_suit=Wear a suit to use the hood key
+message.cwflash.hood_blocked=Take off your other helmet first
+message.cwflash.blur_on=Blurring
+message.cwflash.blur_off=Blur off
+message.cwflash.blur_locked=Only speedsters can blur
+
+death.attack.cwflash.phase_strike=%1$s was killed by %2$s's vibrating hand
