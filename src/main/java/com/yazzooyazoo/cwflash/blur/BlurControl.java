@@ -32,6 +32,10 @@ public final class BlurControl {
         player.sendStatusMessage(new TextComponentTranslation(start ? "message.cwflash.blur_on" : "message.cwflash.blur_off"), true);
     }
 
+    public static boolean isBlurring(EntityPlayer player) {
+        return BLURRING.contains(player);
+    }
+
     private static void setBlurring(EntityPlayerMP player, boolean blurring) {
         if (blurring) {
             BLURRING.add(player);

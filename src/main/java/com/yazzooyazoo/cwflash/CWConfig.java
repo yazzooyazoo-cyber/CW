@@ -19,4 +19,22 @@ public class CWConfig {
 
     @Config.Comment("Whether thrown lightning turns sand into glass.")
     public static boolean lightningMakesGlass = true;
+
+    @Config.Comment("Damage of a shockwave at power level 0. Each level adds 0.4.")
+    @Config.RangeDouble(min = 0, max = 1000)
+    public static double shockwaveDamage = 4;
+
+    @Config.Comment("Whether shockwaves shatter glass.")
+    public static boolean shockwaveBreaksGlass = true;
+
+    @Config.Comment("Seconds until breaches close by themselves.")
+    @Config.RangeInt(min = 5, max = 3600)
+    public static int breachSeconds = 90;
+
+    @Config.Comment("How far away a breach can be opened, in blocks.")
+    @Config.RangeInt(min = 4, max = 128)
+    public static int breachRange = 48;
+
+    @Config.Comment("Whether two breaches can link different dimensions, such as the Overworld and the Nether.")
+    public static boolean breachBetweenDimensions = true;
 }

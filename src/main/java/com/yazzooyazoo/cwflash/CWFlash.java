@@ -1,9 +1,12 @@
 package com.yazzooyazoo.cwflash;
 
 import com.yazzooyazoo.cwflash.network.ModNetwork;
+import com.yazzooyazoo.cwflash.resonance.PastRecorder;
+import com.yazzooyazoo.cwflash.resonance.breach.Breaches;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
 
 /**
  * An addon for Lucraft's SpeedsterHeroes. The suits, rings and speedster powers all come from that mod,
@@ -17,6 +20,12 @@ public class CWFlash {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         ModNetwork.register();
+    }
+
+    @Mod.EventHandler
+    public void serverStopped(FMLServerStoppedEvent event) {
+        PastRecorder.forgetEverything();
+        Breaches.forgetEverything();
     }
 
     /** Makes an id that belongs to this mod, e.g. {@code id("blur")} gives {@code cwflash:blur}. */

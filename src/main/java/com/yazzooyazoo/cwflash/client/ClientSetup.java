@@ -2,8 +2,10 @@ package com.yazzooyazoo.cwflash.client;
 
 import com.yazzooyazoo.cwflash.CWFlash;
 import com.yazzooyazoo.cwflash.ModBlocks;
+import com.yazzooyazoo.cwflash.client.resonance.BreachRenderer;
 import com.yazzooyazoo.cwflash.network.KeyMessage;
 import com.yazzooyazoo.cwflash.network.ModNetwork;
+import com.yazzooyazoo.cwflash.resonance.breach.EntityBreach;
 import com.yazzooyazoo.cwflash.stand.TileSuitStand;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -13,6 +15,7 @@ import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
+import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.InputEvent;
@@ -35,7 +38,10 @@ public final class ClientSetup {
             ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(block), 0,
                     new ModelResourceLocation(block.getRegistryName(), "inventory"));
         }
+        ModelLoader.setCustomModelResourceLocation(ModBlocks.TUNING_CRYSTAL, 0,
+                new ModelResourceLocation(ModBlocks.TUNING_CRYSTAL.getRegistryName(), "inventory"));
         ClientRegistry.bindTileEntitySpecialRenderer(TileSuitStand.class, new SuitStandRenderer());
+        RenderingRegistry.registerEntityRenderingHandler(EntityBreach.class, BreachRenderer::new);
         ClientRegistry.registerKeyBinding(HOOD);
         ClientRegistry.registerKeyBinding(BLUR);
     }

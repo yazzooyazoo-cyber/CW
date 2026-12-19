@@ -31,6 +31,19 @@ Install Forge 1.12.2 and put these in your `mods` folder:
 
 In SpeedsterHeroes, phasing unlocks at level 18 and the lightning throw at level 21.
 
+### Resonance, a metahuman power
+
+A vibration power inspired by what Cisco can do in the show, with its own name and look. You can only have one power,
+so a speedster can't have it too. Craft a Tuning Crystal (an eye of ender, 4 quartz and 4 glowstone dust) and right
+click it. Using the abilities earns the XP that unlocks the rest. They use Lucraft: Core's ability bar and keys.
+
+| Ability | Level | How it works |
+| --- | --- | --- |
+| Echo Sight | 1 | Hold something another player or a mob dropped, and a small model of where they are now appears in front of you. A bed shows your home. Touch a block with an empty hand to see what was broken, placed, blown up or killed there since the server started. Blurring or phasing speedsters can't be seen |
+| Shockwave | 1 | Throws back whatever is in front of you, turns arrows around and shatters glass. Aim at the ground to launch yourself or break a fall |
+| Pulse | 3 | Outlines everything alive nearby through walls. Anyone with a power is violet and named, and breaches show too |
+| Breach | 5 | Open two and they lead to each other, even between dimensions. Players, mobs, items and arrows keep their speed. Sneak to open one flat on the ground, or under whoever you look at. Look at your own to close both |
+
 Settings are in `config/cwflash.cfg`. Keys can be changed in Options, Controls.
 
 ## Work on it
@@ -44,12 +57,14 @@ Open the folder in IntelliJ, set the Gradle JVM to Java 25 in Settings > Build T
 | `stand` | The suit stands |
 | `phasing` | Phase strike, reach through, shake off and trains |
 | `hood`, `blur` | What those keys do |
+| `resonance` | The Resonance power, and `resonance/breach` for breaches |
 | `network` | Messages between server and client |
 | `client` | Keys and drawing |
 
 ## Roadmap
 
 - [x] Suit stands, hood, blur and phasing tricks
-- [ ] Metahuman powers for non-speedsters
+- [x] First metahuman power: Resonance
+- [ ] More metahuman powers
 - [ ] Tech and weapons in the style of Cisco and Harry
 - [ ] Central City
