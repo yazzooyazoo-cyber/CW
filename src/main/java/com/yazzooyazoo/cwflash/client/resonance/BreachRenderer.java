@@ -38,7 +38,7 @@ public class BreachRenderer extends Render<EntityBreach> {
         BreachView.turnTo(facing);
         BreachView view = BreachView.of(breach);
         if (view != null) {
-            view.draw(width, height, age, partialTicks, Math.sqrt(x * x + y * y + z * z));
+            view.draw(breach, width, height, age, partialTicks);
         }
         Glow.begin();
         GlStateManager.translate(0, 0, LAYER_GAP);

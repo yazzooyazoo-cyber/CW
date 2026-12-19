@@ -5,6 +5,7 @@ import com.yazzooyazoo.cwflash.CWFlash;
 import com.yazzooyazoo.cwflash.resonance.Scene;
 import com.yazzooyazoo.cwflash.resonance.breach.EntityBreach;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.ActiveRenderInfo;
 import net.minecraft.client.renderer.GLAllocation;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.RenderHelper;
@@ -72,9 +73,14 @@ public final class BreachView {
         if (view == null || !breach.isLinked() || !Minecraft.getMinecraft().getFramebuffer().isStencilEnabled()) {
             return null;
         }
-        RenderManager camera = Minecraft.getMinecraft().getRenderManager();
-        Vec3d toCamera = new Vec3d(camera.viewerPosX, camera.viewerPosY, camera.viewerPosZ).subtract(breach.getPositionVector());
-        return toCamera.dotProduct(new Vec3d(breach.getFacing().getDirectionVec())) > 0 ? view : null;
+        return toCamera(breach).dotProduct(new Vec3d(breach.getFacing().getDirectionVec())) > 0 ? view : null;
+    }
+
+    /** The way from a breach to the player's eyes, or to the camera behind them. Drawing starts at their feet instead. */
+    private static Vec3d toCamera(EntityBreach breach) {
+        RenderManager feet = Minecraft.getMinecraft().getRenderManager();
+        return new Vec3d(feet.viewerPosX, feet.viewerPosY, feet.viewerPosZ).add(ActiveRenderInfo.getCameraPosition())
+                .subtract(breach.getPositionVector());
     }
 
     @SubscribeEvent
@@ -116,7 +122,7 @@ public final class BreachView {
      * Draws the view inside an oval, which faces along z at the current place.
      * The stencil remembers where the oval can be seen, so that nothing is drawn outside it.
      */
-    void draw(float width, float height, float age, float partialTicks, double cameraDistance) {
+    void draw(EntityBreach breach, float width, float height, float age, float partialTicks) {
         GL11.glPushAttrib(GL11.GL_STENCIL_BUFFER_BIT | GL11.GL_FOG_BIT | GL11.GL_TRANSFORM_BIT);
         GL11.glEnable(GL11.GL_STENCIL_TEST);
         GL11.glStencilMask(0xFF);
@@ -137,7 +143,7 @@ public final class BreachView {
         GL11.glDepthRange(0, 1);
         GlStateManager.depthFunc(GL11.GL_LEQUAL);
 
-        startFog((float) cameraDistance);
+        startFog((float) toCamera(breach).lengthVector());
         PLANE.clear();
         PLANE.put(0).put(0).put(-1).put(0.02).flip();
         GL11.glClipPlane(GL11.GL_CLIP_PLANE0, PLANE);
