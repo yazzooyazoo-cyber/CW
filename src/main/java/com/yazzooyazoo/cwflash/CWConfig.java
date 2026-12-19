@@ -27,6 +27,10 @@ public class CWConfig {
     @Config.Comment("Whether shockwaves shatter glass.")
     public static boolean shockwaveBreaksGlass = true;
 
+    @Config.Comment("Damage of a quake to everyone its ring reaches.")
+    @Config.RangeDouble(min = 0, max = 1000)
+    public static double quakeDamage = 5;
+
     @Config.Comment("Seconds until breaches close by themselves.")
     @Config.RangeInt(min = 5, max = 3600)
     public static int breachSeconds = 90;
@@ -37,4 +41,13 @@ public class CWConfig {
 
     @Config.Comment("Whether two breaches can link different dimensions, such as the Overworld and the Nether.")
     public static boolean breachBetweenDimensions = true;
+
+    @Config.Comment("Whether a breach can be opened straight into a vision of another player.")
+    public static boolean breachToPlayers = true;
+
+    @Config.Comment("Whether you can see through linked breaches. Turn it off if your game gets slow or looks wrong near them.")
+    public static boolean seeThroughBreaches = true;
+
+    @Config.Comment("Whether abilities shake the screen, change its edges and zoom. Turn it off if it makes you feel sick.")
+    public static boolean screenEffects = true;
 }

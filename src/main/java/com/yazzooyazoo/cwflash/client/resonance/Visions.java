@@ -1,7 +1,9 @@
 package com.yazzooyazoo.cwflash.client.resonance;
 
 import com.yazzooyazoo.cwflash.CWFlash;
+import com.yazzooyazoo.cwflash.network.EffectMessage;
 import com.yazzooyazoo.cwflash.network.PulseMessage;
+import com.yazzooyazoo.cwflash.resonance.EchoLens;
 import com.yazzooyazoo.cwflash.resonance.Moment;
 import com.yazzooyazoo.cwflash.resonance.Scene;
 import net.minecraft.client.Minecraft;
@@ -37,18 +39,58 @@ public final class Visions {
             this.lifetime = lifetime;
         }
 
+        void tick() {}
+
         abstract void draw(float age, float partialTicks);
 
         /** Called when it ends, to free anything kept on the graphics card. */
         void end() {}
     }
 
-    public static void showScene(Scene scene) {
-        replace(new SceneVision(scene));
+    /** A null scene ends the vision. An update is ignored if its vision is already over. */
+    public static void showScene(Scene scene, boolean update) {
+        SceneVision current = null;
+        for (Vision vision : ACTIVE) {
+            if (vision instanceof SceneVision) {
+                current = (SceneVision) vision;
+            }
+        }
+        if (scene == null) {
+            if (current != null) {
+                current.fadeOut();
+                ScreenEffects.endVision();
+            }
+        } else if (!update) {
+            replace(new SceneVision(scene));
+            ScreenEffects.startVision(SceneVision.LIFETIME);
+        } else if (current != null) {
+            current.update(scene);
+        }
+    }
+
+    public static void showEffect(EffectMessage.Effect effect, int entityId, Vec3d pos, float amount) {
+        switch (effect) {
+            case QUAKE:
+                ACTIVE.add(new QuakeVision(pos, amount));
+                ScreenEffects.shake(pos, 1.2F, 30);
+                break;
+            case DISCORD:
+                ACTIVE.add(new DiscordVision(entityId, (int) amount));
+                break;
+            case DANGER:
+                ScreenEffects.flashDanger(pos);
+                if (EchoLens.isWornBy(Minecraft.getMinecraft().player)) {
+                    PulseMessage attacker = new PulseMessage();
+                    attacker.living.add(entityId);
+                    showPulse(attacker);
+                }
+                break;
+        }
     }
 
     public static void showPast(List<Moment> moments) {
         replace(new PastVision(moments));
+        ScreenEffects.startVision(PastVision.LIFETIME);
     }
 
     public static void showPulse(PulseMessage felt) {
@@ -57,6 +99,7 @@ public final class Visions {
 
     public static void showShockwave(Vec3d start, float yaw, float pitch, float range) {
         ACTIVE.add(new ShockwaveVision(start, yaw, pitch, range));
+        ScreenEffects.shake(start, 0.7F, 10);
     }
 
     /** Only one vision of each kind is shown at a time. */
@@ -85,6 +128,7 @@ public final class Visions {
         lastWorld = Minecraft.getMinecraft().world;
         for (Iterator<Vision> visions = ACTIVE.iterator(); visions.hasNext();) {
             Vision vision = visions.next();
+            vision.tick();
             if (worldChanged || ++vision.age >= vision.lifetime) {
                 vision.end();
                 visions.remove();

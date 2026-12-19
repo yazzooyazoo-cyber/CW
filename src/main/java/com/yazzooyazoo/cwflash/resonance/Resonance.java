@@ -22,8 +22,8 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 /**
- * A metahuman power about vibration: seeing the echoes things leave behind, shockwaves, sensing living things
- * and opening breaches. It is an ordinary Lucraft: Core superpower, so it uses the same ability bar, keys and
+ * A metahuman power about vibration: seeing the echoes things leave behind, shaking things apart, sensing living
+ * things and opening breaches. It is an ordinary Lucraft: Core superpower, so it uses the same ability bar, keys and
  * levels as the speedsters, and a player can only have one power at a time.
  */
 @Mod.EventBusSubscriber(modid = CWFlash.MOD_ID)
@@ -32,7 +32,12 @@ public final class Resonance extends Superpower {
 
     public static final int MAX_LEVEL = 10;
     public static final int PULSE_LEVEL = 3;
+    public static final int BARRIER_LEVEL = 4;
     public static final int BREACH_LEVEL = 5;
+    public static final int QUAKE_LEVEL = 6;
+    public static final int DISCORD_LEVEL = 7;
+    /** When breaches can be opened straight into a vision. */
+    public static final int BREACH_TO_VISION_LEVEL = 8;
 
     private static final int XP_PER_LEVEL = 30;
     private static final int VIOLET = 0x9B4DFF;
@@ -49,6 +54,9 @@ public final class Resonance extends Superpower {
         abilities.put("shockwave", new AbilityShockwave(entity).setMaxCooldown(3 * 20));
         abilities.put("pulse", new AbilityPulse(entity).setMaxCooldown(15 * 20).addCondition(new AbilityConditionLevel(PULSE_LEVEL)));
         abilities.put("breach", new AbilityBreach(entity).setMaxCooldown(20).addCondition(new AbilityConditionLevel(BREACH_LEVEL)));
+        abilities.put("barrier", new AbilityBarrier(entity).setMaxCooldown(8 * 20).addCondition(new AbilityConditionLevel(BARRIER_LEVEL)));
+        abilities.put("quake", new AbilityQuake(entity).setMaxCooldown(10 * 20).addCondition(new AbilityConditionLevel(QUAKE_LEVEL)));
+        abilities.put("discord", new AbilityDiscord(entity).setMaxCooldown(20 * 20).addCondition(new AbilityConditionLevel(DISCORD_LEVEL)));
         return abilities;
     }
 
@@ -113,6 +121,9 @@ public final class Resonance extends Superpower {
                 new AbilityEntry(AbilityEchoSight.class, CWFlash.id("echo_sight")),
                 new AbilityEntry(AbilityShockwave.class, CWFlash.id("shockwave")),
                 new AbilityEntry(AbilityPulse.class, CWFlash.id("pulse")),
-                new AbilityEntry(AbilityBreach.class, CWFlash.id("breach")));
+                new AbilityEntry(AbilityBreach.class, CWFlash.id("breach")),
+                new AbilityEntry(AbilityBarrier.class, CWFlash.id("barrier")),
+                new AbilityEntry(AbilityQuake.class, CWFlash.id("quake")),
+                new AbilityEntry(AbilityDiscord.class, CWFlash.id("discord")));
     }
 }

@@ -11,6 +11,8 @@ import java.util.UUID;
 
 /** Enough about a player or mob to draw a still copy of them in a vision. */
 public final class EchoBody {
+    /** Tells bodies apart when a vision is updated. */
+    public final int entityId;
     /** The player's id, or null for a mob. */
     public final UUID player;
     /** The player's name, or the kind of mob. */
@@ -20,7 +22,8 @@ public final class EchoBody {
     /** Whether this is who the vision is about. */
     public final boolean target;
 
-    private EchoBody(UUID player, String type, Vec3d offset, float yaw, boolean target) {
+    private EchoBody(int entityId, UUID player, String type, Vec3d offset, float yaw, boolean target) {
+        this.entityId = entityId;
         this.player = player;
         this.type = type;
         this.offset = offset;
@@ -32,13 +35,14 @@ public final class EchoBody {
     static EchoBody of(Entity entity, Vec3d origin, boolean target) {
         Vec3d offset = entity.getPositionVector().subtract(origin);
         if (entity instanceof EntityPlayer) {
-            return new EchoBody(((EntityPlayer) entity).getGameProfile().getId(), entity.getName(), offset, entity.rotationYaw, target);
+            return new EchoBody(entity.getEntityId(), ((EntityPlayer) entity).getGameProfile().getId(), entity.getName(), offset, entity.rotationYaw, target);
         }
         return EntityList.getKey(entity) == null ? null
-                : new EchoBody(null, EntityList.getKey(entity).toString(), offset, entity.rotationYaw, target);
+                : new EchoBody(entity.getEntityId(), null, EntityList.getKey(entity).toString(), offset, entity.rotationYaw, target);
     }
 
     public void write(ByteBuf buffer) {
+        buffer.writeInt(entityId);
         buffer.writeBoolean(player != null);
         if (player != null) {
             buffer.writeLong(player.getMostSignificantBits());
@@ -53,8 +57,9 @@ public final class EchoBody {
     }
 
     public static EchoBody read(ByteBuf buffer) {
+        int entityId = buffer.readInt();
         UUID player = buffer.readBoolean() ? new UUID(buffer.readLong(), buffer.readLong()) : null;
-        return new EchoBody(player, ByteBufUtils.readUTF8String(buffer),
+        return new EchoBody(entityId, player, ByteBufUtils.readUTF8String(buffer),
                 new Vec3d(buffer.readFloat(), buffer.readFloat(), buffer.readFloat()), buffer.readFloat(), buffer.readBoolean());
     }
 }

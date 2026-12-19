@@ -1,6 +1,9 @@
 package com.yazzooyazoo.cwflash;
 
 import com.yazzooyazoo.cwflash.network.ModNetwork;
+import com.yazzooyazoo.cwflash.resonance.AbilityDiscord;
+import com.yazzooyazoo.cwflash.resonance.AbilityQuake;
+import com.yazzooyazoo.cwflash.resonance.OpenVision;
 import com.yazzooyazoo.cwflash.resonance.PastRecorder;
 import com.yazzooyazoo.cwflash.resonance.breach.Breaches;
 import net.minecraft.util.ResourceLocation;
@@ -26,6 +29,9 @@ public class CWFlash {
     public void serverStopped(FMLServerStoppedEvent event) {
         PastRecorder.forgetEverything();
         Breaches.forgetEverything();
+        OpenVision.forgetEverything();
+        AbilityQuake.forgetEverything();
+        AbilityDiscord.forgetEverything();
     }
 
     /** Makes an id that belongs to this mod, e.g. {@code id("blur")} gives {@code cwflash:blur}. */

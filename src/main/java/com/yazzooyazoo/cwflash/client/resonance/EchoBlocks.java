@@ -26,17 +26,18 @@ import org.lwjgl.opengl.GL11;
 
 import javax.annotation.Nullable;
 import java.util.function.Function;
+import java.util.function.ToIntFunction;
 
 /** Blocks that aren't really in the world, drawn once and kept on the graphics card until they are no longer needed. */
 final class EchoBlocks implements IBlockAccess {
-    private static final int FULL_LIGHT = 15 << 20 | 15 << 4;
-
     private final Function<BlockPos, IBlockState> blocks;
+    private final ToIntFunction<BlockPos> light;
     private final int list = GLAllocation.generateDisplayLists(1);
 
-    /** The function gives the block at each place, or null for none. */
-    EchoBlocks(Iterable<BlockPos> places, Function<BlockPos, IBlockState> blocks) {
+    /** The first function gives the block at each place, or null for none. The second gives how much light it gets. */
+    EchoBlocks(Iterable<BlockPos> places, Function<BlockPos, IBlockState> blocks, ToIntFunction<BlockPos> light) {
         this.blocks = blocks;
+        this.light = light;
         BufferBuilder buffer = Tessellator.getInstance().getBuffer();
         GlStateManager.glNewList(list, GL11.GL_COMPILE);
         buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.BLOCK);
@@ -48,6 +49,11 @@ final class EchoBlocks implements IBlockAccess {
             Tessellator.getInstance().draw();
             GlStateManager.glEndList();
         }
+    }
+
+    /** Blocks that are all lit the same, from 0 to 15. */
+    static EchoBlocks evenlyLit(Iterable<BlockPos> places, Function<BlockPos, IBlockState> blocks, int light) {
+        return new EchoBlocks(places, blocks, pos -> light << 4);
     }
 
     private void drawBlock(BlockPos pos, BufferBuilder buffer) {
@@ -100,7 +106,7 @@ final class EchoBlocks implements IBlockAccess {
 
     @Override
     public int getCombinedLight(BlockPos pos, int lightValue) {
-        return FULL_LIGHT;
+        return light.applyAsInt(pos);
     }
 
     @Override

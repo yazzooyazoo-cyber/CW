@@ -2,6 +2,7 @@ package com.yazzooyazoo.cwflash.resonance;
 
 import com.yazzooyazoo.cwflash.CWConfig;
 import com.yazzooyazoo.cwflash.CWFlash;
+import com.yazzooyazoo.cwflash.ModSounds;
 import com.yazzooyazoo.cwflash.network.ModNetwork;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -12,11 +13,9 @@ import net.minecraft.entity.item.EntityArmorStand;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityArrow;
-import net.minecraft.init.SoundEvents;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSource;
 import net.minecraft.util.EnumFacing;
-import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
@@ -67,8 +66,7 @@ public class AbilityShockwave extends ResonanceAbility {
             LAUNCHED.put(player, player.ticksExisted);
         }
         ModNetwork.showShockwave(player, range);
-        player.world.playSound(null, player.getPosition(), SoundEvents.ENTITY_GENERIC_EXPLODE, SoundCategory.PLAYERS, 0.5F, 1.8F);
-        player.world.playSound(null, player.getPosition(), SoundEvents.BLOCK_NOTE_BASS, SoundCategory.PLAYERS, 1.0F, 0.5F);
+        ModSounds.play(player, ModSounds.SHOCKWAVE, 1, 0.95F + player.getRNG().nextFloat() * 0.1F);
         if (hitSomething) {
             Resonance.practise(player, XP);
         }

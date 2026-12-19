@@ -38,8 +38,9 @@ public final class ClientSetup {
             ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(block), 0,
                     new ModelResourceLocation(block.getRegistryName(), "inventory"));
         }
-        ModelLoader.setCustomModelResourceLocation(ModBlocks.TUNING_CRYSTAL, 0,
-                new ModelResourceLocation(ModBlocks.TUNING_CRYSTAL.getRegistryName(), "inventory"));
+        for (Item item : ModBlocks.ITEMS) {
+            ModelLoader.setCustomModelResourceLocation(item, 0, new ModelResourceLocation(item.getRegistryName(), "inventory"));
+        }
         ClientRegistry.bindTileEntitySpecialRenderer(TileSuitStand.class, new SuitStandRenderer());
         RenderingRegistry.registerEntityRenderingHandler(EntityBreach.class, BreachRenderer::new);
         ClientRegistry.registerKeyBinding(HOOD);

@@ -1,13 +1,12 @@
 package com.yazzooyazoo.cwflash.resonance.breach;
 
 import com.yazzooyazoo.cwflash.CWFlash;
+import com.yazzooyazoo.cwflash.ModSounds;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityHanging;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.init.SoundEvents;
 import net.minecraft.util.EnumFacing;
-import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
@@ -119,7 +118,7 @@ public final class BreachTravel {
     }
 
     private static void playSound(Entity entity) {
-        entity.world.playSound(null, entity.posX, entity.posY, entity.posZ, SoundEvents.ENTITY_ILLAGER_MIRROR_MOVE, SoundCategory.PLAYERS, 0.8F, 0.8F);
+        ModSounds.play(entity, ModSounds.BREACH_TRAVEL, 0.8F, 0.9F + entity.world.rand.nextFloat() * 0.2F);
     }
 
     private BreachTravel() {}

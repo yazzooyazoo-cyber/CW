@@ -1,5 +1,6 @@
 package com.yazzooyazoo.cwflash.resonance;
 
+import com.yazzooyazoo.cwflash.ModSounds;
 import com.yazzooyazoo.cwflash.network.ModNetwork;
 import com.yazzooyazoo.cwflash.network.PulseMessage;
 import com.yazzooyazoo.cwflash.resonance.breach.Breach;
@@ -8,8 +9,6 @@ import lucraft.mods.lucraftcore.superpowers.SuperpowerHandler;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityArmorStand;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.init.SoundEvents;
-import net.minecraft.util.SoundCategory;
 
 /**
  * Feels the vibration of everything alive nearby, through walls. Anyone with a power stands out and can be felt
@@ -42,7 +41,7 @@ public class AbilityPulse extends ResonanceAbility {
             }
         }
         ModNetwork.showPulse(player, felt);
-        player.world.playSound(null, player.getPosition(), SoundEvents.BLOCK_NOTE_BELL, SoundCategory.PLAYERS, 0.8F, 0.5F);
+        ModSounds.play(player, ModSounds.PULSE, 0.9F, 1);
         Resonance.tell(player, felt.isEmpty() ? "pulse.nothing" : "pulse.felt", felt.size());
         if (!felt.isEmpty()) {
             Resonance.practise(player, XP);

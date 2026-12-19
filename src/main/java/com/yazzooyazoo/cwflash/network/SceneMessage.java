@@ -10,32 +10,40 @@ import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-/** Server to client: a vision of a place somewhere else. */
+/** Server to client: a vision of a place somewhere else, or what changed in the one being shown. */
 public class SceneMessage implements IMessage {
+    /** Null to end the vision. */
     private Scene scene;
+    private boolean update;
 
     /** Needed by Forge, which fills it in with {@link #fromBytes}. */
     public SceneMessage() {}
 
-    SceneMessage(Scene scene) {
+    SceneMessage(Scene scene, boolean update) {
         this.scene = scene;
+        this.update = update;
     }
 
     @Override
     public void fromBytes(ByteBuf buffer) {
-        scene = Scene.read(buffer);
+        update = buffer.readBoolean();
+        scene = buffer.readBoolean() ? Scene.read(buffer) : null;
     }
 
     @Override
     public void toBytes(ByteBuf buffer) {
-        scene.write(buffer);
+        buffer.writeBoolean(update);
+        buffer.writeBoolean(scene != null);
+        if (scene != null) {
+            scene.write(buffer);
+        }
     }
 
     public static class Handler implements IMessageHandler<SceneMessage, IMessage> {
         @Override
         @SideOnly(Side.CLIENT)
         public IMessage onMessage(SceneMessage message, MessageContext context) {
-            Minecraft.getMinecraft().addScheduledTask(() -> Visions.showScene(message.scene));
+            Minecraft.getMinecraft().addScheduledTask(() -> Visions.showScene(message.scene, message.update));
             return null;
         }
     }

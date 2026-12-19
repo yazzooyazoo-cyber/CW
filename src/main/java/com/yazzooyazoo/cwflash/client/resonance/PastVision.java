@@ -11,6 +11,7 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,7 +21,7 @@ import java.util.Map;
  * and those who died stand where they fell.
  */
 class PastVision extends Visions.Vision {
-    private static final int LIFETIME = 12 * 20;
+    static final int LIFETIME = 12 * 20;
     private static final float FADE_TICKS = 15;
 
     /** Drawing blocks far from the world's middle loses precision, so they are kept close to this corner. */
@@ -35,7 +36,7 @@ class PastVision extends Visions.Vision {
 
         Fallen(Moment moment) {
             place = new Vec3d(moment.pos).addVector(0.5, 0, 0.5);
-            body.add(moment.body);
+            body.set(Collections.singletonList(moment.body), Vec3d.ZERO, 0);
         }
     }
 
@@ -56,7 +57,7 @@ class PastVision extends Visions.Vision {
                 }
             }
         }
-        blocks = new EchoBlocks(gone.keySet(), gone::get);
+        blocks = EchoBlocks.evenlyLit(gone.keySet(), gone::get, 15);
     }
 
     @Override
@@ -81,7 +82,7 @@ class PastVision extends Visions.Vision {
         for (Fallen body : fallen) {
             GlStateManager.pushMatrix();
             Visions.moveTo(body.place);
-            body.body.draw();
+            body.body.draw(Vec3d.ZERO, partialTicks, 15);
             GlStateManager.popMatrix();
         }
     }

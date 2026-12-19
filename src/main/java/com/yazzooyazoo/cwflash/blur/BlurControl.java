@@ -3,6 +3,7 @@ package com.yazzooyazoo.cwflash.blur;
 import com.yazzooyazoo.cwflash.CWFlash;
 import com.yazzooyazoo.cwflash.Speedsters;
 import com.yazzooyazoo.cwflash.network.ModNetwork;
+import com.yazzooyazoo.cwflash.resonance.AbilityDiscord;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.text.TextComponentTranslation;
@@ -24,7 +25,7 @@ public final class BlurControl {
 
     public static void toggle(EntityPlayerMP player) {
         boolean start = !BLURRING.contains(player);
-        if (start && !Speedsters.isSpeedster(player)) {
+        if (start && (!Speedsters.isSpeedster(player) || AbilityDiscord.isOutOfTune(player))) {
             player.sendStatusMessage(new TextComponentTranslation("message.cwflash.blur_locked"), true);
             return;
         }
@@ -34,6 +35,12 @@ public final class BlurControl {
 
     public static boolean isBlurring(EntityPlayer player) {
         return BLURRING.contains(player);
+    }
+
+    public static void stop(EntityPlayerMP player) {
+        if (BLURRING.contains(player)) {
+            setBlurring(player, false);
+        }
     }
 
     private static void setBlurring(EntityPlayerMP player, boolean blurring) {

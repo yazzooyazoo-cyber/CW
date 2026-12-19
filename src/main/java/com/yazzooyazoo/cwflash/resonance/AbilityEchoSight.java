@@ -1,18 +1,15 @@
 package com.yazzooyazoo.cwflash.resonance;
 
-import com.yazzooyazoo.cwflash.Speedsters;
-import com.yazzooyazoo.cwflash.blur.BlurControl;
+import com.yazzooyazoo.cwflash.ModSounds;
 import com.yazzooyazoo.cwflash.network.ModNetwork;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemBed;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RayTraceResult;
@@ -25,7 +22,7 @@ import java.util.List;
 
 /**
  * Seeing through touch. Holding something that used to belong to someone shows a small model of where they are now.
- * Touching a block with an empty hand shows what happened there before.
+ * Touching a block with an empty hand shows what happened there before. Sneaking takes anyone close by along.
  */
 public class AbilityEchoSight extends ResonanceAbility {
     private static final double TOUCH_REACH = 5;
@@ -43,7 +40,7 @@ public class AbilityEchoSight extends ResonanceAbility {
         ItemStack held = player.getHeldItemMainhand();
         boolean saw = held.isEmpty() ? seePast(player) : held.getItem() instanceof ItemBed ? seeHome(player) : seeOwner(player, held);
         if (saw) {
-            player.world.playSound(null, player.getPosition(), SoundEvents.BLOCK_NOTE_CHIME, SoundCategory.PLAYERS, 0.8F, 0.5F);
+            ModSounds.play(player, ModSounds.VISION, 0.9F, 1);
             Resonance.practise(player, XP);
         }
         return saw;
@@ -95,7 +92,7 @@ public class AbilityEchoSight extends ResonanceAbility {
             Resonance.tell(player, "echo.faint", owner.name);
             return false;
         }
-        if (BlurControl.isBlurring(target) || Speedsters.isPhasing(target)) {
+        if (OpenVision.isHidden(target)) {
             Resonance.tell(player, "echo.blurred", owner.name);
             return false;
         }
@@ -121,7 +118,11 @@ public class AbilityEchoSight extends ResonanceAbility {
     }
 
     private static void show(EntityPlayerMP player, ITextComponent name, World world, Vec3d place, Entity target) {
-        ModNetwork.showScene(player, Scene.capture(world, place, name, target, player));
+        int companions = OpenVision.open(player, name, world, place, target);
+        if (companions > 0) {
+            Resonance.tell(player, "echo.shared", name, companions);
+            return;
+        }
         if (world != player.world) {
             Resonance.tell(player, "echo.elsewhere", name, world.provider.getDimensionType().getName());
             return;

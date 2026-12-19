@@ -1,6 +1,9 @@
 package com.yazzooyazoo.cwflash.resonance.breach;
 
+import com.yazzooyazoo.cwflash.CWConfig;
 import com.yazzooyazoo.cwflash.CWFlash;
+import com.yazzooyazoo.cwflash.ModSounds;
+import com.yazzooyazoo.cwflash.network.ModNetwork;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.IProjectile;
 import net.minecraft.nbt.NBTTagCompound;
@@ -8,9 +11,12 @@ import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import net.minecraftforge.common.DimensionManager;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -25,7 +31,12 @@ public class EntityBreach extends Entity {
     private static final DataParameter<Boolean> LINKED = EntityDataManager.createKey(EntityBreach.class, DataSerializers.BOOLEAN);
     private static final int TRACKING_RANGE = 96;
 
+    private static final int VIEW_TICKS = 10;
+    private static final double VIEW_DISTANCE = 32;
+    private static final int HUM_TICKS = 34;
+
     private Breach breach;
+    private int linkedTicks;
 
     /** Needed by Minecraft, to make the player's copy. */
     public EntityBreach(World world) {
@@ -67,6 +78,9 @@ public class EntityBreach extends Entity {
     public void onUpdate() {
         ticksExisted++;
         if (world.isRemote) {
+            if (ticksExisted % HUM_TICKS == 1) {
+                world.playSound(posX, posY, posZ, ModSounds.BREACH_HUM, SoundCategory.PLAYERS, 0.35F, isFirst() ? 1 : 1.12F, false);
+            }
             return;
         }
         if (breach == null || breach.entity != this) {
@@ -74,6 +88,10 @@ public class EntityBreach extends Entity {
             return;
         }
         dataManager.set(LINKED, breach.other != null);
+        linkedTicks = breach.other == null ? 0 : linkedTicks + 1;
+        if (linkedTicks % VIEW_TICKS == 2) {
+            showOtherSide();
+        }
         if (breach.other != null) {
             AxisAlignedBB opening = breach.opening();
             for (Entity entity : world.getEntitiesWithinAABBExcludingEntity(this, opening.grow(4))) {
@@ -81,6 +99,19 @@ public class EntityBreach extends Entity {
                     BreachTravel.send(entity, breach, breach.other);
                 }
             }
+        }
+    }
+
+    /** Sends players nearby what is on the other side, so that they can see through. */
+    private void showOtherSide() {
+        Breach other = breach.other;
+        if (!CWConfig.seeThroughBreaches || !world.isAnyPlayerWithinRangeAt(posX, posY, posZ, VIEW_DISTANCE)) {
+            return;
+        }
+        // The first time, the place is loaded if it has to be. After that it only changes while it is loaded
+        World otherWorld = linkedTicks < VIEW_TICKS ? world.getMinecraftServer().getWorld(other.dimension) : DimensionManager.getWorld(other.dimension);
+        if (otherWorld != null && (linkedTicks < VIEW_TICKS || otherWorld.isBlockLoaded(new BlockPos(other.pos)))) {
+            ModNetwork.showBreachView(this, otherWorld, other.pos, other.facing);
         }
     }
 

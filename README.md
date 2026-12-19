@@ -39,12 +39,23 @@ click it. Using the abilities earns the XP that unlocks the rest. They use Lucra
 
 | Ability | Level | How it works |
 | --- | --- | --- |
-| Echo Sight | 1 | Hold something another player or a mob dropped, and a small model of where they are now appears in front of you. A bed shows your home. Touch a block with an empty hand to see what was broken, placed, blown up or killed there since the server started. Blurring or phasing speedsters can't be seen |
+| Echo Sight | 1 | Hold something another player or a mob dropped, and a small model of where they are now appears in front of you. A bed shows your home. Touch a block with an empty hand to see what was broken, placed, blown up or killed there since the server started. Sneak to take anyone next to you along. Blurring or phasing speedsters can't be seen |
 | Shockwave | 1 | Throws back whatever is in front of you, turns arrows around and shatters glass. Aim at the ground to launch yourself or break a fall |
 | Pulse | 3 | Outlines everything alive nearby through walls. Anyone with a power is violet and named, and breaches show too |
-| Breach | 5 | Open two and they lead to each other, even between dimensions. Players, mobs, items and arrows keep their speed. Sneak to open one flat on the ground, or under whoever you look at. Look at your own to close both |
+| Barrier | 4 | Hold it to put up a wall of sound in front of you. Arrows and fireballs bounce off and attackers are pushed back, but it only lasts 8 seconds and a phasing speedster's strike goes through |
+| Breach | 5 | Open two and they lead to each other, even between dimensions. Players, mobs, items and arrows keep their speed. Sneak to open one flat on the ground, or under whoever you look at. Look at your own to close both. Once they are linked you can see through them |
+| Quake | 6 | A ring spreads through the ground and throws everyone it reaches into the air. Jump to dodge it. No blocks are broken |
+| Discord | 7 | Someone with a power can't use it for a few seconds, even a running speedster. Anyone else is dazed |
+| Breach into a vision | 8 | Use Breach while an Echo Sight vision is showing, and it opens right next to whoever you see |
 
-Settings are in `config/cwflash.cfg`. Keys can be changed in Options, Controls.
+You also feel danger: when something you can't see decides to attack you, the screen flashes on that side.
+
+### Echo Lens
+
+Eyewear for people with Resonance: 2 quartz, 4 gold ingots, 2 leather and an ender pearl. While you wear it, visions follow
+whoever they are about, everything that walks by leaves a glowing trail, and breaches can be seen through walls.
+
+Settings are in `config/cwflash.cfg`. Screen shaking and seeing through breaches can be turned off there. Keys can be changed in Options, Controls.
 
 ## Work on it
 

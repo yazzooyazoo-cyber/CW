@@ -10,7 +10,10 @@ import net.minecraft.util.ResourceLocation;
 
 import javax.annotation.Nullable;
 
-/** Draws a breach as ripples sinking into a dark middle, like the skin of a drum that was just hit. */
+/**
+ * Draws a breach as ripples sinking into its middle, like the skin of a drum that was just hit. The middle is dark
+ * until the breach leads somewhere, and then the other side can be seen.
+ */
 public class BreachRenderer extends Render<EntityBreach> {
     private static final int RIPPLES = 5;
     private static final float OPENING_TICKS = 8;
@@ -35,13 +38,15 @@ public class BreachRenderer extends Render<EntityBreach> {
 
         GlStateManager.pushMatrix();
         GlStateManager.translate(x, y, z);
-        if (flat) {
-            GlStateManager.rotate(facing == EnumFacing.UP ? -90 : 90, 1, 0, 0);
-        } else {
-            GlStateManager.rotate(-facing.getHorizontalAngle(), 0, 1, 0);
+        BreachView.turnTo(facing);
+        BreachView view = BreachView.of(breach);
+        if (view != null) {
+            view.draw(width, height, age, partialTicks, Math.sqrt(x * x + y * y + z * z));
+            strength = 0.4F;
         }
         Glow.begin();
-        Glow.ring(width, height, 0, 0.95F, DARK, 0.95F * strength, rim, 0.55F, 0.04F, age);
+        GlStateManager.translate(0, 0, 0.004F);
+        Glow.ring(width, height, 0, 0.95F, view == null ? DARK : rim, view == null ? 0.95F * strength : 0, rim, 0.45F, 0.04F, age);
         for (int i = 0; i < RIPPLES; i++) {
             float size = 1 - (age / 40 + (float) i / RIPPLES) % 1;
             float alpha = 0.8F * strength * Math.min(size, (1 - size) * 4);
